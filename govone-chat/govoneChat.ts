@@ -31,7 +31,6 @@ export function mountGovOneChat(root: HTMLElement, options: ChatOptions) {
         </div>
         <button type="submit" class="govone-send" aria-label="Enviar mensagem" title="Enviar mensagem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3.8 22 12 3 20.2l2.2-7.1L15 12 5.2 10.9z"/></svg></button>
       </form>
-      <footer>Ambiente demonstrativo · Não envie dados pessoais reais.</footer>
     </section>`;
   const messages = root.querySelector<HTMLElement>('.govone-messages')!;
   const form = root.querySelector<HTMLFormElement>('.govone-form')!;
@@ -74,7 +73,6 @@ export function mountGovOneChat(root: HTMLElement, options: ChatOptions) {
     day.textContent = 'Hoje';
     const note = document.createElement('div');
     note.className = 'govone-note';
-    note.textContent = 'Simulação de atendimento municipal. Nenhum protocolo oficial será aberto.';
     messages.append(day, note);
     input.value = '';
     send.disabled = false;
