@@ -2,7 +2,6 @@
 node_modules/
 
 # cloned reference repos (re-clone instead of committing)
-references/*/
 
 # build output
 dist/
@@ -21,3 +20,5 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+.cred

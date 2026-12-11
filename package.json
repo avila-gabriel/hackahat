@@ -15,8 +15,10 @@
     "check": "npm run format \u0026\u0026 npm run lint \u0026\u0026 npm run typecheck \u0026\u0026 npm run test"
   },
   "dependencies": {
+    "@effect/ai-openai": "^4.2.1",
     "@effect/platform-node": "^4.2.1",
     "@pairshaped/hypertea": "github:pairshaped/hypertea",
+    "@typesafe-ai/sdk": "^0.7.0",
     "effect": "^4.2.1"
   },
   "devDependencies": {
