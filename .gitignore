@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# cloned reference repos (re-clone instead of committing)
+references/*/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# logs
+*.log
+npm-debug.log*
+
+# env
+.env
+.env.*
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

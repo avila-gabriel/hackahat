@@ -1,0 +1,21 @@
+{
+  "name": "hackathon-equipe8",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "effect-language-service patch",
+    "format": "biome format --write .",
+    "lint": "biome lint --write .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run format && npm run lint && npm run typecheck"
+  },
+  "dependencies": {
+    "@pairshaped/hypertea": "github:pairshaped/hypertea",
+    "effect": "^4.2.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@effect/language-service": "latest",
+    "typescript": "^6.0.3"
+  }
+}

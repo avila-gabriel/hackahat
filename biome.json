@@ -1,0 +1,13 @@
+{
+  "files": {
+    "includes": [
+      "**",
+      "!!**/.kiro",
+      "!!**/.jj",
+      "!!**/node_modules",
+      "!!**/references"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2 },
+  "linter": { "rules": { "preset": "recommended" } }
+}
