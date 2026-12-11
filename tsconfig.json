@@ -8,6 +8,8 @@
     "exactOptionalPropertyTypes": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
     "lib": ["ES2022", "DOM"],
     "plugins": [
       {
@@ -16,5 +18,5 @@
       }
     ]
   },
-  "include": ["src"]
+  "include": ["src", "govone-chat"]
 }
