@@ -10,7 +10,9 @@
     "check": "npm run format && npm run lint && npm run typecheck"
   },
   "dependencies": {
+    "@effect/ai-openai": "^4.2.1",
     "@pairshaped/hypertea": "github:pairshaped/hypertea",
+    "@typesafe-ai/sdk": "^0.7.0",
     "effect": "^4.2.1"
   },
   "devDependencies": {
