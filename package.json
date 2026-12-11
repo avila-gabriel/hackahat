@@ -4,22 +4,32 @@
   "type": "module",
   "scripts": {
     "prepare": "effect-language-service patch",
+    "build:client": "esbuild src/client/main.ts --bundle --format=esm --target=es2022 --outfile=dist/client/app.js --sourcemap --minify",
+    "watch:client": "esbuild src/client/main.ts --bundle --format=esm --target=es2022 --outfile=dist/client/app.js --sourcemap --minify --watch",
+    "start": "npm run build:client \u0026\u0026 node src/server/main.ts",
+    "dev": "npm run build:client \u0026\u0026 node --watch src/server/main.ts",
+    "test": "vitest run",
     "format": "biome format --write .",
     "lint": "biome lint --write .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run format && npm run lint && npm run typecheck",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "check": "npm run format \u0026\u0026 npm run lint \u0026\u0026 npm run typecheck \u0026\u0026 npm run test",
     "demo:mock": "node src/mocks/demo.ts",
     "demo:chat": "node --disable-warning=ExperimentalWarning govone-chat/server.ts"
   },
   "dependencies": {
+    "@effect/ai-openai": "^4.2.1",
+    "@effect/platform-node": "^4.2.1",
     "@pairshaped/hypertea": "github:pairshaped/hypertea",
+    "@typesafe-ai/sdk": "^0.7.0",
     "effect": "^4.2.1"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.0.0",
     "@effect/language-service": "latest",
     "@types/node": "^26.6.12",
-    "typescript": "^6.0.3"
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.2.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
