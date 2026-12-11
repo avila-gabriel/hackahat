@@ -6,12 +6,12 @@
 
 **Blocked by:** 01 (Fundação e caixa de entrada só para leitura)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Abas "Todas" e uma por status, cada uma com a contagem da secretaria atual
-- [ ] Selecionar uma aba filtra a lista, mantendo a ordem da mais antiga para a mais nova
-- [ ] Busca por protocolo e por nome do solicitante, combinada com a aba ativa
-- [ ] Mensagem de lista vazia diferenciando "nenhuma demanda neste status" de "nenhum resultado para a busca"
-- [ ] Contagens e filtros acompanham a troca de secretaria no seletor
-- [ ] Serviço de demandas ganha filtro por status, termo de busca e contagem por status
-- [ ] Cenários para curadoria humana: contagens, filtro por aba, busca por protocolo, busca por nome, lista vazia, troca de secretaria
+- [x] Abas "Todas" e uma por status, cada uma com a contagem da secretaria atual
+- [x] Selecionar uma aba filtra a lista, mantendo a ordem da mais antiga para a mais nova
+- [x] Busca por protocolo e por nome do solicitante, combinada com a aba ativa
+- [x] Mensagem de lista vazia diferenciando "nenhuma demanda neste status" de "nenhum resultado para a busca"
+- [x] Contagens e filtros acompanham a troca de secretaria no seletor
+- [x] Serviço de demandas ganha filtro por status, termo de busca e contagem por status
+- [x] Cenários para curadoria humana: contagens, filtro por aba, busca por protocolo, busca por nome, lista vazia, troca de secretaria

@@ -6,15 +6,15 @@
 
 **Blocked by:** 05 (Ações com mensagem da IA), para reutilizar o modal
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Modal de transferência com destino (sem a secretaria atual), tipo e motivo obrigatórios
-- [ ] Serviço de demandas: operação de transferir que valida o status, muda a secretaria, define `Transferida` e grava o evento de transferência (origem, destino, tipo, motivo, servidor)
-- [ ] A demanda some da lista e das contagens da origem
-- [ ] O detalhe volta ao estado vazio "Selecione uma demanda" sem abrir outra demanda sozinho
-- [ ] Ao trocar o seletor para a secretaria de destino, a demanda aparece como `Transferida`, com destaque
-- [ ] Nenhuma mensagem da IA é gerada na transferência
-- [ ] Tipo "Encaminhamento incorreto da IA" registrado separado de "Dependência de outra secretaria"
-- [ ] Toast de sucesso
-- [ ] Testes automáticos: transferência muda a secretaria, define `Transferida` e registra o tipo; programa Hypertea (sem navegador) volta o detalhe ao estado vazio após a transferência
-- [ ] Cenários para curadoria humana: campos obrigatórios, saída da origem, chegada no destino pelo seletor, evento com tipo e motivo, estado vazio, transferência indisponível em `Em execução`
+- [x] Modal de transferência com destino (sem a secretaria atual), tipo e motivo obrigatórios
+- [x] Serviço de demandas: operação de transferir que valida o status, muda a secretaria, define `Transferida` e grava o evento de transferência (origem, destino, tipo, motivo, servidor)
+- [x] A demanda some da lista e das contagens da origem
+- [x] O detalhe volta ao estado vazio "Selecione uma demanda" sem abrir outra demanda sozinho
+- [x] Ao trocar o seletor para a secretaria de destino, a demanda aparece como `Transferida`, com destaque
+- [x] Nenhuma mensagem da IA é gerada na transferência
+- [x] Tipo "Encaminhamento incorreto da IA" registrado separado de "Dependência de outra secretaria"
+- [x] Toast de sucesso
+- [x] Testes automáticos: transferência muda a secretaria, define `Transferida` e registra o tipo; programa Hypertea (sem navegador) volta o detalhe ao estado vazio após a transferência
+- [x] Cenários para curadoria humana: campos obrigatórios, saída da origem, chegada no destino pelo seletor, evento com tipo e motivo, estado vazio, transferência indisponível em `Em execução`

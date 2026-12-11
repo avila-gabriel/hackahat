@@ -1,4 +1,5 @@
 ---
+
 titulo: Tela do servidor — caixa de entrada de demandas
 rotulos: [ready-for-agent]
 ---
@@ -7,14 +8,14 @@ rotulos: [ready-for-agent]
 
 ## Glossário
 
-| Termo | Significado |
-|---|---|
-| **Demanda** | Pedido do solicitante já criado pela IA e encaminhado a uma secretaria. |
-| **Solicitante** | Cidadão que fez o pedido pelo chat da Prefeitura de Florianópolis. |
-| **Servidor** | Pessoa da secretaria que atende a demanda nesta tela. |
-| **Secretaria** | Unidade que recebe e atende demandas. |
-| **Linha do tempo** | Registro cronológico de tudo que aconteceu na demanda: conversa, mensagens, textos internos, anexos e eventos. |
-| **Texto interno** | Texto escrito pelo servidor ao executar uma ação. A IA usa esse texto para gerar a mensagem, e o solicitante não o vê diretamente. |
+| Termo              | Significado                                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Demanda**        | Pedido do solicitante já criado pela IA e encaminhado a uma secretaria.                                                            |
+| **Solicitante**    | Cidadão que fez o pedido pelo chat da Prefeitura de Florianópolis.                                                                 |
+| **Servidor**       | Pessoa da secretaria que atende a demanda nesta tela.                                                                              |
+| **Secretaria**     | Unidade que recebe e atende demandas.                                                                                              |
+| **Linha do tempo** | Registro cronológico de tudo que aconteceu na demanda: conversa, mensagens, textos internos, anexos e eventos.                     |
+| **Texto interno**  | Texto escrito pelo servidor ao executar uma ação. A IA usa esse texto para gerar a mensagem, e o solicitante não o vê diretamente. |
 
 ## Problem Statement
 
@@ -34,6 +35,7 @@ Hoje esse lugar não existe. O servidor também não tem como avisar o solicitan
 Uma tela web para desktop no formato de caixa de entrada. A lista de demandas da secretaria fica à esquerda e o detalhe da demanda selecionada fica à direita.
 
 O servidor:
+
 - filtra a lista por status e busca por protocolo ou nome
 - abre uma demanda para ver os dados, os anexos e a linha do tempo completa
 - executa só as ações válidas para o status atual da demanda
@@ -159,16 +161,16 @@ Neste MVP não existe backend externo nem integração real com o chat ou com a 
 
 ### Status e transições
 
-| Status | Ações disponíveis | Destino |
-|---|---|---|
-| `Nova` | Iniciar análise · Transferir | `Em análise` · sai da fila |
-| `Transferida` | Iniciar análise · Transferir | `Em análise` · sai da fila |
-| `Devolvida` | Iniciar análise · Transferir | `Em análise` · sai da fila |
-| `Em análise` | Iniciar execução · Solicitar documentos · Finalizar · Reprovar · Transferir | `Em execução` · `Aguardando documentos` · `Finalizada` · `Reprovada` · sai da fila |
-| `Aguardando documentos` | Reprovar · Transferir | `Reprovada` · sai da fila |
-| `Em execução` | Finalizar | `Finalizada` |
-| `Finalizada` | nenhuma | — |
-| `Reprovada` | nenhuma | — |
+| Status                  | Ações disponíveis                                                           | Destino                                                                            |
+| ----------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `Nova`                  | Iniciar análise · Transferir                                                | `Em análise` · sai da fila                                                         |
+| `Transferida`           | Iniciar análise · Transferir                                                | `Em análise` · sai da fila                                                         |
+| `Devolvida`             | Iniciar análise · Transferir                                                | `Em análise` · sai da fila                                                         |
+| `Em análise`            | Iniciar execução · Solicitar documentos · Finalizar · Reprovar · Transferir | `Em execução` · `Aguardando documentos` · `Finalizada` · `Reprovada` · sai da fila |
+| `Aguardando documentos` | Reprovar · Transferir                                                       | `Reprovada` · sai da fila                                                          |
+| `Em execução`           | Finalizar                                                                   | `Finalizada`                                                                       |
+| `Finalizada`            | nenhuma                                                                     | —                                                                                  |
+| `Reprovada`             | nenhuma                                                                     | —                                                                                  |
 
 - A passagem de `Aguardando documentos` para `Devolvida` não é ação do servidor. Ela acontece quando o solicitante anexa algo, no sistema da outra equipe. No mock, algumas demandas já começam como `Devolvida`.
 - Na transferência, a demanda passa para a secretaria de destino com status `Transferida` e deixa de aparecer para a origem.
@@ -176,14 +178,14 @@ Neste MVP não existe backend externo nem integração real com o chat ou com a 
 
 ### Campos obrigatórios e mensagens
 
-| Ação | Campos obrigatórios | Gera mensagem da IA ao solicitante |
-|---|---|---|
-| Iniciar análise | — | não |
-| Iniciar execução | — | não |
-| Solicitar documentos | texto livre do que falta | sim |
-| Finalizar | texto de finalização | sim |
-| Reprovar | motivo | sim |
-| Transferir | secretaria de destino, tipo, motivo | não |
+| Ação                 | Campos obrigatórios                 | Gera mensagem da IA ao solicitante |
+| -------------------- | ----------------------------------- | ---------------------------------- |
+| Iniciar análise      | —                                   | não                                |
+| Iniciar execução     | —                                   | não                                |
+| Solicitar documentos | texto livre do que falta            | sim                                |
+| Finalizar            | texto de finalização                | sim                                |
+| Reprovar             | motivo                              | sim                                |
+| Transferir           | secretaria de destino, tipo, motivo | não                                |
 
 - **Mensagem é condição para a ação:** nas ações que geram mensagem, o status só muda depois que a mensagem foi gerada. Se a geração falhar, nada é gravado, o modal continua aberto com o texto preenchido, e o servidor vê o erro e a opção "Tentar novamente".
 - **Envio direto:** a mensagem gerada é enviada ao solicitante sem revisão do servidor neste MVP.
@@ -194,6 +196,7 @@ Neste MVP não existe backend externo nem integração real com o chat ou com a 
 Este contrato é o ponto de integração com a outra equipe. Os tipos são definidos como schemas do Effect, compartilhados pelo servidor e pela tela, e os dados de exemplo seguem o contrato à risca.
 
 **Demanda**
+
 - identificador e protocolo legível
 - data de criação
 - secretaria atual
@@ -206,12 +209,14 @@ Este contrato é o ponto de integração com a outra equipe. Os tipos são defin
 - linha do tempo
 
 **Solicitante**
+
 - nome
 - CPF (a tela sempre mostra mascarado)
 - contato (telefone e/ou e-mail)
 - endereço com bairro
 
 **Anexo**
+
 - identificador
 - nome do arquivo
 - tipo
@@ -220,11 +225,12 @@ Este contrato é o ponto de integração com a outra equipe. Os tipos são defin
 - referência para download
 
 **Item da linha do tempo**: cada item tem identificador, data/hora, autor e tipo. Os autores possíveis são solicitante, IA, servidor e sistema. Os tipos são:
-- *mensagem do solicitante* (texto e, opcionalmente, anexos)
-- *mensagem da IA* (texto enviado ao solicitante e a ação que a originou)
-- *texto interno do servidor* (texto, ação e nome do servidor)
-- *evento de status* (status anterior, novo status e servidor)
-- *evento de transferência* (secretarias de origem e destino, tipo, motivo e servidor)
+
+- _mensagem do solicitante_ (texto e, opcionalmente, anexos)
+- _mensagem da IA_ (texto enviado ao solicitante e a ação que a originou)
+- _texto interno do servidor_ (texto, ação e nome do servidor)
+- _evento de status_ (status anterior, novo status e servidor)
+- _evento de transferência_ (secretarias de origem e destino, tipo, motivo e servidor)
 
 **Tipo de transferência**: `Encaminhamento incorreto da IA` ou `Dependência de outra secretaria`.
 
@@ -235,6 +241,7 @@ Este contrato é o ponto de integração com a outra equipe. Os tipos são defin
 ### Interface do serviço de demandas
 
 Todas as operações são assíncronas.
+
 - listar demandas de uma secretaria, com filtro opcional de status e termo de busca (protocolo ou nome)
 - contar demandas por status de uma secretaria
 - obter uma demanda completa, com linha do tempo
@@ -247,6 +254,7 @@ Todas as operações são assíncronas.
 - listar secretarias e servidores para o seletor
 
 Cada operação de ação recebe o servidor que está agindo e:
+
 1. valida a transição pelo módulo de regras de status
 2. chama o gerador de mensagem quando a ação exige
 3. grava os itens da linha do tempo (texto interno, mensagem da IA, evento)
@@ -294,16 +302,16 @@ Uma transição inválida retorna erro e nada é gravado.
 - **Tema e cor:** só tema claro, com o azul institucional gov.br `#1351B4` como cor principal.
 - **Etiquetas de status:** sempre com texto e cor, nos tons da paleta gov.br, usando as cores de sucesso, aviso e erro onde se aplica.
 
-| Status | Cor |
-|---|---|
-| Nova | Azul |
-| Transferida | Roxo |
-| Devolvida | Laranja |
-| Em análise | Âmbar |
-| Aguardando documentos | Cinza |
-| Em execução | Ciano |
-| Finalizada | Verde (sucesso) |
-| Reprovada | Vermelho (erro) |
+| Status                | Cor             |
+| --------------------- | --------------- |
+| Nova                  | Azul            |
+| Transferida           | Roxo            |
+| Devolvida             | Laranja         |
+| Em análise            | Âmbar           |
+| Aguardando documentos | Cinza           |
+| Em execução           | Ciano           |
+| Finalizada            | Verde (sucesso) |
+| Reprovada             | Vermelho (erro) |
 
 - **Linha do tempo:**
   - Solicitante: balão à esquerda, cinza claro.

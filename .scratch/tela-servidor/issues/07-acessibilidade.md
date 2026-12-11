@@ -6,11 +6,11 @@
 
 **Blocked by:** 02 (Abas por status e busca), 03 (Aba Conversa e anexos), 05 (Ações com mensagem da IA), 06 (Transferência)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Navegação pelo teclado: abas de status, busca, cartões, abas do detalhe, barra de ações, modais, seletor do cabeçalho
-- [ ] Foco visível em todos os elementos interativos
-- [ ] Modal: foco preso enquanto aberto, Esc fecha (exceto durante "Gerando mensagem..."), foco volta ao botão de origem ao fechar
-- [ ] Todos os campos com rótulo associado; etiquetas de status legíveis por leitores de tela
-- [ ] Contraste WCAG AA revisado em etiquetas, balões e botões
-- [ ] Cenários para curadoria humana: fluxo principal só com o teclado (abrir demanda, executar ação no modal, fechar modal), foco preso e devolvido, leitura das etiquetas por leitor de tela
+- [x] Navegação pelo teclado: abas de status, busca, cartões, abas do detalhe, barra de ações, modais, seletor do cabeçalho
+- [x] Foco visível em todos os elementos interativos
+- [x] Modal: foco preso enquanto aberto, Esc fecha (exceto durante "Gerando mensagem..."), foco volta ao botão de origem ao fechar
+- [x] Todos os campos com rótulo associado; etiquetas de status legíveis por leitores de tela
+- [x] Contraste WCAG AA revisado em etiquetas, balões e botões
+- [x] Cenários para curadoria humana: fluxo principal só com o teclado (abrir demanda, executar ação no modal, fechar modal), foco preso e devolvido, leitura das etiquetas por leitor de tela
