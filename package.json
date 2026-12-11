@@ -12,7 +12,9 @@
     "format": "biome format --write .",
     "lint": "biome lint --write .",
     "typecheck": "tsc --noEmit",
-    "check": "npm run format \u0026\u0026 npm run lint \u0026\u0026 npm run typecheck \u0026\u0026 npm run test"
+    "check": "npm run format \u0026\u0026 npm run lint \u0026\u0026 npm run typecheck \u0026\u0026 npm run test",
+    "demo:mock": "node src/mocks/demo.ts",
+    "demo:chat": "node --disable-warning=ExperimentalWarning govone-chat/server.ts"
   },
   "dependencies": {
     "@effect/ai-openai": "^4.2.1",
