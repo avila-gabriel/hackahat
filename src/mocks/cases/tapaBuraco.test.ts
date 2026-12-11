@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it } from "vitest";
 import { createMockOrchestrator } from "../index.ts";
 import { tapaBuraco } from "./tapaBuraco.ts";
 
