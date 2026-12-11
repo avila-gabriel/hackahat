@@ -1,0 +1,20 @@
+# OpenAI API
+
+> Routing index for OpenAI API guides, endpoint reference, and common implementation tasks.
+
+Choose the guides index for concepts and implementation workflows. Choose the reference index for endpoint parameters and schemas.
+
+## Start here
+- [OpenAI API quickstart](https://developers.openai.com/api/docs/quickstart.md): Make your first API request with the OpenAI SDK and Responses API.
+- [Latest models](https://developers.openai.com/api/docs/guides/latest-model.md): Choose a model for a new app or migrate an existing integration.
+- [Create a response API reference](https://developers.openai.com/api/reference/resources/responses/methods/create.md): Parameters and response schema for the Responses API create method.
+- [Function calling guide](https://developers.openai.com/api/docs/guides/function-calling.md): Define tools and handle model requests to call application functions.
+- [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md): Return JSON that matches a JSON Schema.
+- [Agents API quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md): Create an agent and run a task in a session.
+
+## Documentation sets
+- [OpenAI API guides](https://developers.openai.com/api/docs/llms.txt): Guides for the Responses API, Agents API, text, images, audio, Realtime, tools, evals, fine-tuning, and models.
+- [OpenAI API endpoint reference](https://developers.openai.com/api/reference/llms.txt): Endpoint groups, methods, request parameters, response schemas, and streaming events.
+
+## Optional
+- [Combined API documentation](https://developers.openai.com/api/llms-full.txt): Single-file export of all OpenAI API guides and endpoint reference pages.

@@ -13,9 +13,7 @@ in memory database, in memory job queue and handler;
 
 monolith hypertea frontend, effect v4 extensively;
 
-# cowork
-
-four people are editing the codebase, so keep your edits in a branch
+ai: openai for responses, JEV typesafe for decisions
 
 # edits
 
